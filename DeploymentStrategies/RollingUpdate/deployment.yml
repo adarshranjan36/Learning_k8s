@@ -4,22 +4,24 @@ metadata:
   name: rolling-deploy
 spec:
   replicas: 20
+
   strategy:
     type: RollingUpdate
     rollingUpdate:
       maxSurge: 5
       maxUnavailable: 3
-    selector:
-      matchLabels:
+
+  selector:
+    matchLabels:
+      app: rolling
+
+  template:
+    metadata:
+      labels:
         app: rolling
-    template:
-      metadata:
-        labels:
-          app: rolling
     spec:
       containers:
       - name: nginx-container
         image: mayurpandit25/ecommerce-cartify:v1.0
         ports:
         - containerPort: 80
-          
