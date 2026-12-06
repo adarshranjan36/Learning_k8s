@@ -1,0 +1,13 @@
+apiVersion: apps/v1
+kind: Service
+metadata: 
+  name: recreate-service
+spec:
+  type: Nodeport
+  selector:
+    app: recreate
+  ports:
+  - protocol: TCP
+    port: 80
+    targetport: 80
+    nodePort: 30070
